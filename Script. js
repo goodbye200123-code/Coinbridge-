@@ -1,0 +1,61 @@
+const currencies = [
+{code:"NGN",name:"Nigerian naira",kind:"Fiat",symbol:"₦",balance:250000},
+{code:"USD",name:"US dollar",kind:"Fiat",symbol:"$",balance:125.50},
+{code:"GBP",name:"British pound",kind:"Fiat",symbol:"£",balance:80},
+{code:"EUR",name:"Euro",kind:"Fiat",symbol:"€",balance:65},
+{code:"CAD",name:"Canadian dollar",kind:"Fiat",symbol:"C$",balance:40},
+{code:"AUD",name:"Australian dollar",kind:"Fiat",symbol:"A$",balance:30},
+{code:"BTC",name:"Bitcoin",kind:"Crypto",symbol:"₿",balance:0.0025},
+{code:"ETH",name:"Ethereum",kind:"Crypto",symbol:"Ξ",balance:0.08},
+{code:"USDT",name:"Tether USD",kind:"Crypto",symbol:"₮",balance:150},
+{code:"USDC",name:"USD Coin",kind:"Crypto",symbol:"$",balance:75},
+{code:"SOL",name:"Solana",kind:"Crypto",symbol:"◎",balance:1.4}
+];
+// Illustrative conversion table only. Replace with a trusted live quote service before launch.
+const ratesToUSD = {NGN:0.00065,USD:1,GBP:1.27,EUR:1.08,CAD:0.73,AUD:0.65,BTC:65000,ETH:3500,USDT:1,USDC:1,SOL:150};
+const markets = [
+["Bitcoin","BTC",65000,2.1],["Ethereum","ETH",3500,1.4],["Tether","USDT",1,0.01],
+["Solana","SOL",150,-1.2],["USD Coin","USDC",1,0.02],["BNB","BNB",590,0.8]
+];
+const $ = id => document.getElementById(id);
+const fmt = (n, max=4) => Number(n).toLocaleString(undefined,{maximumFractionDigits:max});
+function currencyOptions(select, selected) {
+select.innerHTML = currencies.map(c=>`<option value="${c.code}" ${c.code===selected?"selected":""}>${c.code} — ${c.name}</option>`).join("");
+}
+function renderBalances(){
+$("balanceRows").innerHTML=currencies.map(c=>`<tr><td>${c.name}</td><td>${c.kind}</td><td>${c.symbol}${fmt(c.balance, c.kind==="Crypto"?8:2)}</td><td>${c.code}</td></tr>`).join("");
+}
+function updateWallet(){
+const c=currencies.find(x=>x.code===$("currencySelect").value)||currencies[0];
+$("selectedBalance").textContent=c.symbol+fmt(c.balance,c.kind==="Crypto"?8:2);
+$("currencyKind").textContent=c.kind+" · "+c.name;
+}
+function convert(){
+const from=$("fromCurrency").value,to=$("toCurrency").value,amount=Number($("fromAmount").value);
+if(!Number.isFinite(amount)||amount<0){$("conversionNote").textContent="Enter a valid non-negative amount.";return;}
+const result=amount*ratesToUSD[from]/ratesToUSD[to];
+$("toAmount").value=fmt(result,8)+" "+to;
+$("conversionNote").textContent=`Illustrative rate: 1 ${from} ≈ ${fmt(ratesToUSD[from]/ratesToUSD[to],8)} ${to}. This is not a live quote; fees and spreads are not included.`;
+}
+function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000);}
+document.addEventListener("DOMContentLoaded",()=>{
+$("year").textContent=new Date().getFullYear();
+currencyOptions($("currencySelect"),"NGN");currencyOptions($("fromCurrency"),"USD");currencyOptions($("toCurrency"),"NGN");
+renderBalances();updateWallet();convert();
+$("currencySelect").addEventListener("change",updateWallet);
+$("calculateConversion").addEventListener("click",convert);
+$("fromAmount").addEventListener("input",convert);$("fromCurrency").addEventListener("change",convert);$("toCurrency").addEventListener("change",convert);
+$("swapCurrencies").addEventListener("click",()=>{const a=$("fromCurrency").value;$("fromCurrency").value=$("toCurrency").value;$("toCurrency").value=a;convert();});
+$("marketRows").innerHTML=markets.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td><td>$${fmt(m[2],2)}</td><td class="${m[3]>=0?"positive":"negative"}">${m[3]>0?"+":""}${m[3]}%</td></tr>`).join("");
+$("marketSearch").addEventListener("input",e=>{const q=e.target.value.toLowerCase();[...$("marketRows").rows].forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q));});
+$("previewOrder").addEventListener("click",()=>{const amount=Number($("orderAmount").value);$("orderResult").textContent=amount>0?`Demo only: ${$("tradeSide").value} preview for ${fmt(amount,8)} on ${$("tradePair").value}. No order has been placed.`:"Enter an amount greater than zero to preview.";});
+$("menuToggle").addEventListener("click",()=>$("mainNav").classList.toggle("open"));
+document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click",()=>document.querySelector(b.dataset.scroll).scrollIntoView({behavior:"smooth"})));
+document.querySelectorAll("[data-demo-alert]").forEach(b=>b.addEventListener("click",()=>toast("Demo only — no funds can be sent or received in this prototype.")));
+const modal=$("authModal");
+document.querySelectorAll("[data-open-auth]").forEach(b=>b.addEventListener("click",()=>{modal.classList.add("open");modal.setAttribute("aria-hidden","false");$("authTitle").textContent=b.dataset.openAuth==="login"?"Log in to demo":"Create your demo profile";}));
+function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}
+$("closeAuth").addEventListener("click",closeModal);modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+$("authForm").addEventListener("submit",e=>{e.preventDefault();$("authMessage").textContent="Demo form validated locally only. No account was created and no information was sent.";toast("Demo form complete — no account created.");});
+});
+
