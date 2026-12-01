@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="CoinBridge - Your Gateway to Digital Assets">
+
+  <title>CoinBridge | Your Gateway to Digital Assets</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <a href="#" class="logo">Coin<span>Bridge</span></a>
+
+    <button id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <nav id="mainNav">
+
+      <a href="#home">Home</a>
+
+      <a href="#markets">Markets</a>
+
+      <a href="#trading">Trading</a>
+
+      <a href="#wallet">Wallet</a>
+
+      <a href="#about">About</a>
+
+      <button data-open-auth="login">Log In</button>
+
+      <button data-open-auth="register">Get Started</button>
+
+    </nav>
+
+  </header>
+
+  <main>
+
+    <section id="home" class="hero">
+
+      <p class="eyebrow">WELCOME TO COINBRIDGE</p>
+
+      <h1>Your Gateway to <span>Digital Assets</span></h1>
+
+      <p>Explore cryptocurrency markets, understand digital assets and manage your demo portfolio from one platform.</p>
+
+      <button data-open-auth="register">Create Your Account</button>
+
+      <button data-scroll="#markets">Explore Markets</button>
+
+      <p class="disclaimer">Digital assets are volatile. Trading involves risk.</p>
+
+    </section>
+
+    <section id="markets" class="section">
+
+      <h2>Cryptocurrency Markets</h2>
+
+      <p>Explore illustrative market prices. These are not live exchange prices.</p>
+
+      <input id="marketSearch" placeholder="Search markets...">
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead><tr><th>Asset</th><th>Symbol</th><th>Demo Price</th><th>Change</th></tr></thead>
+
+          <tbody id="marketRows"></tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <section id="trading" class="section">
+
+      <h2>Spot Trading Preview</h2>
+
+      <p>Learn how buy and sell orders work. This is a demonstration only.</p>
+
+      <label>Trading pair</label>
+
+      <select id="tradePair">
+
+        <option>BTC/USDT</option>
+
+        <option>ETH/USDT</option>
+
+        <option>SOL/USDT</option>
+
+      </select>
+
+      <label>Order side</label>
+
+      <select id="tradeSide">
+
+        <option value="Buy">Buy</option>
+
+        <option value="Sell">Sell</option>
+
+      </select>
+
+      <label>Amount</label>
+
+      <input id="orderAmount" type="number" min="0" placeholder="Enter amount">
+
+      <button id="previewOrder">Preview Order</button>
+
+      <p id="orderResult" aria-live="polite"></p>
+
+    </section>
+
+    <section id="wallet" class="section">
+
+      <h2>Your Demo Wallet</h2>
+
+      <p>Sample balances for learning. No real funds are held here.</p>
+
+      <label>Select currency</label>
+
+      <select id="currencySelect"></select>
+
+      <h3 id="selectedBalance">₦0</h3>
+
+      <p id="currencyKind"></p>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead><tr><th>Asset</th><th>Type</th><th>Demo Balance</th><th>Code</th></tr></thead>
+
+          <tbody id="balanceRows"></tbody>
+
+        </table>
+
+      </div>
+
+      <button data-demo-alert>Deposit (Demo)</button>
+
+      <button data-demo-alert>Withdraw (Demo)</button>
+
+    </section>
+
+    <section class="section">
+
+      <h2>Currency Converter</h2>
+
+      <label>From</label>
+
+      <select id="fromCurrency"></select>
+
+      <label>Amount</label>
+
+      <input id="fromAmount" type="number" min="0" value="1">
+
+      <button id="swapCurrencies">Swap currencies</button>
+
+      <label>To</label>
+
+      <select id="toCurrency"></select>
+
+      <label>Estimated result</label>
+
+      <input id="toAmount" readonly>
+
+      <button id="calculateConversion">Convert</button>
+
+      <p id="conversionNote"></p>
+
+    </section>
+
+    <section id="about" class="section">
+
+      <h2>Discover CoinBridge</h2>
+
+      <p>CoinBridge is a digital asset platform concept designed to bring market information, educational trading tools and portfolio demonstrations together.</p>
+
+      <div class="feature-grid">
+
+        <article><h3>Spot Trading</h3><p>Learn the basics of buying and selling digital assets.</p></article>
+
+        <article><h3>Copy Trading</h3><p>Understand how copying another trader works, including its risks.</p></article>
+
+        <article><h3>Trading Signals</h3><p>Explore how market alerts can help users study market movements.</p></article>
+
+        <article><h3>Investment Education</h3><p>Learn about digital assets, volatility and responsible risk management.</p></article>
+
+        <article><h3>Wallets</h3><p>Explore wallet concepts and digital asset management.</p></article>
+
+        <article><h3>Security</h3><p>Learn about account protection, verification and security practices.</p></article>
+
+      </div>
+
+    </section>
+
+    <section class="section">
+
+      <h2>Frequently Asked Questions</h2>
+
+      <details><summary>Is CoinBridge a live exchange?</summary><p>No. This current version is a demonstration prototype.</p></details>
+
+      <details><summary>Can I deposit real money?</summary><p>No. Deposits and withdrawals are demonstration controls only.</p></details>
+
+      <details><summary>Is cryptocurrency trading risk-free?</summary><p>No. You can lose some or all of your investment.</p></details>
+
+    </section>
+
+  </main>
+
+  <div id="authModal" class="modal" aria-hidden="true">
+
+    <div class="modal-content">
+
+      <button id="closeAuth" aria-label="Close">✕</button>
+
+      <h2 id="authTitle">Create your demo profile</h2>
+
+      <form id="authForm">
+
+        <label>Email address</label>
+
+        <input type="email" required placeholder="you@example.com">
+
+        <label>Phone number</label>
+
+        <input type="tel" required placeholder="+234">
+
+        <label>Password</label>
+
+        <input type="password" required minlength="8" placeholder="At least 8 characters">
+
+        <button type="submit">Continue</button>
+
+      </form>
+
+      <p id="authMessage" aria-live="polite"></p>
+
+      <p>This is a local demo form. It does not create a real account.</p>
+
+    </div>
+
+  </div>
+
+  <div id="toast" role="status"></div>
+
+  <footer>
+
+    <a href="#" class="logo">Coin<span>Bridge</span></a>
+
+    <p>Digital assets involve risk. Demo information is illustrative only.</p>
+
+    <p>© <span id="year"></span> CoinBridge. All rights reserved.</p>
+
+  </footer>
+
+</body>
+
+</html>
+
